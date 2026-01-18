@@ -1,0 +1,12 @@
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/paymentdb
+    username: tbs
+    password: tbs
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

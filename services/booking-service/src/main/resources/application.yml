@@ -1,0 +1,34 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bookingdb
+    username: tbs
+    password: tbs
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  spring:
+    kafka:
+      bootstrap-servers: localhost:9092
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+inventory:
+  base-url: "http://localhost:8081"
+
+booking:
+  kafka:
+    topic: "booking-events"
+
+
+
